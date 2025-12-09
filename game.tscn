@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://qb5scm55cto0"]
+
+[ext_resource type="PackedScene" uid="uid://dbb0em6cr14sy" path="res://Red.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://xj30cac67gto" path="res://game.gd" id="1_feb5d"]
+[ext_resource type="PackedScene" uid="uid://bphpurbyrbqwe" path="res://player.tscn" id="2_e2o6t"]
+
+[node name="Game" type="HBoxContainer"]
+custom_minimum_size = Vector2(80, 0)
+offset_right = 894.0
+offset_bottom = 512.0
+script = ExtResource("1_feb5d")
+start = ExtResource("1_80nbo")
+
+[node name="Left UI" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(187, 480)
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+custom_minimum_size = Vector2(480, 480)
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(480, 480)
+render_target_update_mode = 4
+
+[node name="Camera2D" type="Camera2D" parent="SubViewportContainer/SubViewport"]
+
+[node name="player" parent="SubViewportContainer/SubViewport" instance=ExtResource("2_e2o6t")]
+position = Vector2(0, -80)
+dash_has_ability = false
+
+[node name="Right UI" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(187, 0)
+layout_mode = 2
+color = Color(0, 0, 0, 1)

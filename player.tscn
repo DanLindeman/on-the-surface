@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://bphpurbyrbqwe"]
+
+[ext_resource type="Texture2D" uid="uid://1t2ic2hi33rj" path="res://tilemap-characters_packed.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://dspmxtsbxusia" path="res://player.gd" id="1_onrkg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hqtel"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onrkg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3pqv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4flbx"]
+
+[node name="player" type="CharacterBody2D" groups=["player"]]
+script = ExtResource("1_onrkg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -11)
+sprite_frames = SubResource("SpriteFrames_hqtel")
+autoplay = "default"
+frame = 1
+frame_progress = 0.08271265
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -9)
+shape = SubResource("CircleShape2D_4flbx")
+
+[node name="Close To Edge Raycast1" type="RayCast2D" parent="."]
+position = Vector2(0, -25)
+target_position = Vector2(18, 0)
+
+[node name="Close To Edge Raycast2" type="RayCast2D" parent="."]
+position = Vector2(0, -17)
+target_position = Vector2(18, 0)
