@@ -9,6 +9,7 @@ func _ready():
 
 
 func on_room_change(from, to):
+	print("Room changed from ", from.to_lower(), " to ", to.to_lower())
 	State.apply_rotations(from, to)
 	
 func on_drilled(at: Vector2):
